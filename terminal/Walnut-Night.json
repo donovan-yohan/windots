@@ -1,0 +1,27 @@
+{
+  "schemes": [
+    {
+      "name": "Rainlight Walnut Night",
+      "background": "#201B18",
+      "foreground": "#F3E9D9",
+      "cursorColor": "#D9A76E",
+      "selectionBackground": "#5A4538",
+      "black": "#302823",
+      "red": "#DFA298",
+      "green": "#9CAD85",
+      "yellow": "#D9A76E",
+      "blue": "#A7B4CA",
+      "purple": "#C9ABC1",
+      "cyan": "#A8BFC2",
+      "white": "#E0D1BF",
+      "brightBlack": "#A89A8B",
+      "brightRed": "#F1B7AC",
+      "brightGreen": "#BDC394",
+      "brightYellow": "#F4CA90",
+      "brightBlue": "#BCCAE0",
+      "brightPurple": "#DDC0D7",
+      "brightCyan": "#BDDBD5",
+      "brightWhite": "#F3E9D9"
+    }
+  ]
+}

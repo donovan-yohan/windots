@@ -1,0 +1,17 @@
+{
+  "CompactMode": true,
+  "SummonOn": "ToFocusedWindow",
+  "EscapeKeyBehaviorSetting": "AlwaysDismiss",
+  "IgnoreShortcutWhenFullscreen": true,
+  "EnableDock": false,
+  "Theme": "Dark",
+  "BackdropStyle": "Mica",
+  "ColorizationMode": "CustomColor",
+  "CustomThemeColor": {
+    "A": 255,
+    "R": 217,
+    "G": 167,
+    "B": 110
+  },
+  "CustomThemeColorIntensity": 20
+}

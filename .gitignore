@@ -1,0 +1,10 @@
+.audit/
+*.local.json
+*.local.ps1
+captures/
+backups/
+*.etl
+*.log
+*.zip
+*.exe
+.env*

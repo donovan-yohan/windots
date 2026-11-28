@@ -1,0 +1,14 @@
+# windots
+
+Windows 11 setup notes for a keyboard-first desktop, with reversible shell trials and a warm Terminal and file-browser palette.
+
+## Contents
+
+- [Shell trial plan](docs/trial-plan.md) and [idle collector](benchmark/Measure-Idle.ps1)
+- [Win11Debloat receipt](debloat/README.md)
+- [Daily setup and rollback](docs/daily-tools.md)
+- [Shell trial results](docs/trial-results.md)
+- [Windows Terminal color scheme](terminal/Walnut-Night.json)
+- [Optional PSReadLine profile block](terminal/PSReadLine-Walnut.ps1)
+
+Start with the tools you need, then verify their regular launch paths. The benchmark collector writes CSV and JSON to a directory you choose. Keep raw measurements, local app settings, work paths, monitor identities and recovery snapshots outside the repository.
