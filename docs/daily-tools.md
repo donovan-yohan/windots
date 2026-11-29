@@ -33,3 +33,9 @@ For the dual-boot workflow, a Start shortcut calling `shutdown.exe /r /t 0` requ
 ## Files
 
 Follow [Files Dev with Aether](files-dev.md) to apply the palette and font and bind Win+E. The **Open Windots Project** shortcut provides a direct route to Explorer.
+
+## Wallpaper
+
+Keep the active image in a durable folder under Pictures and apply it as the Windows desktop background. The Windows background can restore at sign-in without starting a trial shell or Wallpaper Engine. If changing wallpaper tools, first check the saved image, placement (such as Span), and sign-in behavior on each display.
+
+For an adaptive trial, start with separate day and warm-night images. A future helper could select local images around sunrise and sunset, then add clear and rainy variants using [Open-Meteo's forecast fields](https://open-meteo.com/en/docs). Apply an image only when the selection changes, and retain the current image on a weather lookup failure. Keep personal location settings and wallpaper assets outside Git.
