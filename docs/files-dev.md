@@ -1,6 +1,6 @@
 # Set up Files Dev with Aether
 
-Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-browsing) with the `FilesDev` package and `files-dev.exe` alias. The configurable Caelestia theme starts with local build `4.3.4.8`.
+Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-browsing) with the `FilesDev` package and `files-dev.exe` alias. This preset targets local build `4.3.4.9`.
 
 1. Close Files Dev.
 2. From the windots checkout, run this command in PowerShell 7.
@@ -24,9 +24,12 @@ Edit [caelestia-style.json](../files/caelestia-style.json), rerun the setup, and
 | --- | --- |
 | `cornerRadius`, `panelRadius` | Controls, tab chrome, menus, and the floating sidebar, in device-independent pixels |
 | `padding` | Icon spacing in tabs and inset around context-menu content |
+| `surfaceInset` | Gap above the floating sidebar and the file toolbar |
 | `accent`, `onAccent`, `selected`, `hover`, `pressed` | Accent, selected and hovered surfaces, and pressed states |
 | `panel`, `outline` | Context-menu background and border |
-| `motionMilliseconds`, `overshoot` | Duration and bounce for context menus and tab switches. Set duration to `0` for no theme motion. |
-| `iconPack` | `MaterialRounded` for the navigation section icons or `Windows` for the Files defaults |
+| `motionMilliseconds`, `overshoot`, `overshootAt` | Duration, amount, and peak position of the animation for context menus and tab switches. Set duration to `0` for no theme motion. |
+| `iconPack` | `MaterialRounded` for sidebar navigation, pinned folders, and common locations or `Windows` for the Files defaults |
 
-The Material Rounded option uses Aether's bundled Material Symbols Rounded font when available. To use a copy at another location, pass its font file with `-MaterialRoundedFont`. Folder and file-type icons come from Windows. Remove `caelestia-style.json` from the Files Dev `LocalState\settings` folder and reopen the app to disable the theme extensions.
+The current preset uses Aether's medium control radius and padding, its small surface spacing, and the active bar radius. The animation uses the 350 ms expressive-fast duration and approximates the curve with its peak position and amount. These values are a one-time copy.
+
+The Material Rounded option uses Aether's bundled Material Symbols Rounded font when available. To use a copy at another location, pass its font file with `-MaterialRoundedFont`. Windows supplies the folder and file-type icons in the file list. Remove `caelestia-style.json` from the Files Dev `LocalState\settings` folder and reopen the app to disable the theme extensions.
