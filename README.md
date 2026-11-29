@@ -8,6 +8,7 @@ Windows 11 setup notes for a keyboard-first desktop, with reversible shell trial
 - [Win11Debloat receipt](debloat/README.md)
 - [Daily setup and rollback](docs/daily-tools.md)
 - [Files Dev with Aether](docs/files-dev.md)
+- [Aether user mods: Y70 clock and widgets, shortcut guide, and edge-input notes](aether/README.md)
 - [Shell trial results](docs/trial-results.md)
 - [Windows Terminal color scheme](terminal/Walnut-Night.json)
 - [Optional PSReadLine profile block](terminal/PSReadLine-Walnut.ps1)
