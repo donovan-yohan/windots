@@ -7,6 +7,7 @@ Windows 11 setup notes for a keyboard-first desktop, with reversible shell trial
 - [Shell trial plan](docs/trial-plan.md) and [idle collector](benchmark/Measure-Idle.ps1)
 - [Win11Debloat receipt](debloat/README.md)
 - [Daily setup and rollback](docs/daily-tools.md)
+- [Files Dev with Aether](docs/files-dev.md)
 - [Shell trial results](docs/trial-results.md)
 - [Windows Terminal color scheme](terminal/Walnut-Night.json)
 - [Optional PSReadLine profile block](terminal/PSReadLine-Walnut.ps1)

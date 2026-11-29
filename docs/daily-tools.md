@@ -26,12 +26,10 @@ Enable Command Palette in PowerToys and give it a distinct hotkey. This PC uses 
 Use the built-in Terminal profiles and Apps entries. To browse the same project with either file manager, create two Start shortcuts with the project path in the arguments:
 
 - **Open Windots Project** runs `explorer.exe`.
-- **Open Windots Project in Files** runs the installed Files alias `files-stable.exe`.
+- **Open Windots Project in Files** runs the fork through `files-dev.exe`.
 
 For the dual-boot workflow, a Start shortcut calling `shutdown.exe /r /t 0` requests an ordinary restart into the current firmware default. Give it the name **Restart to Default OS** and only invoke it when ready to reboot.
 
 ## Files
 
-Use a separate Files launch option and keep Explorer available through Win+E and normal folder links. In Files, export settings and open the settings file from **Settings → Advanced**. Quit Files before merging the documented keys in [the appearance fragment](../files/appearance.json). Relaunch to verify the folder and colors. Restore the original settings file while Files is closed to undo the appearance.
-
-Files and Explorer both opened the same local project during the trial. The Windows desktop still uses its native file manager. Check any network location or workflow you rely on before making Files your everyday file browser.
+Follow [Files Dev with Aether](files-dev.md) to apply the palette and font and bind Win+E. The **Open Windots Project** shortcut provides a direct route to Explorer.

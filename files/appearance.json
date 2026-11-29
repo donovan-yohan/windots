@@ -1,8 +1,12 @@
 {
   "AppThemeMode": "Dark",
-  "AppThemeBackgroundColor": "#201B18",
-  "AppThemeAddressBarBackgroundColor": "#342925",
-  "AppThemeSidebarBackgroundColor": "#342925",
-  "AppThemeToolbarBackgroundColor": "#342925",
-  "AppThemeFileAreaBackgroundColor": "#201B18"
+  "AppThemeBackdropMaterial": 2,
+  "AppThemeBackgroundColor": "#191114",
+  "AppThemeAddressBarBackgroundColor": "#261D20",
+  "AppThemeSidebarBackgroundColor": "#261D20",
+  "AppThemeToolbarBackgroundColor": "#261D20",
+  "AppThemeInfoPaneBackgroundColor": "#261D20",
+  "AppThemeFileAreaBackgroundColor": "#191114",
+  "AppThemeFileAreaSecondaryBackgroundColor": "",
+  "AppThemeFontFamily": "Google Sans Flex"
 }
