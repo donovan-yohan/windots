@@ -1,0 +1,15 @@
+{
+  "cornerRadius": 10,
+  "panelRadius": 16,
+  "padding": 8,
+  "motionMilliseconds": 220,
+  "overshoot": 0.018,
+  "accent": "#FFB0CA",
+  "onAccent": "#541D34",
+  "selected": "#5A3F48",
+  "hover": "#3C2E33",
+  "pressed": "#49343C",
+  "panel": "#302327",
+  "outline": "#5A454D",
+  "iconPack": "MaterialRounded"
+}

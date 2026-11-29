@@ -1,6 +1,6 @@
 # Set up Files Dev with Aether
 
-Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-browsing) with the `FilesDev` package and `files-dev.exe` alias. The sidebar color fix is in local build `4.3.4.7`.
+Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-browsing) with the `FilesDev` package and `files-dev.exe` alias. The configurable Caelestia theme starts with local build `4.3.4.8`.
 
 1. Close Files Dev.
 2. From the windots checkout, run this command in PowerShell 7.
@@ -15,3 +15,18 @@ Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-brow
 The script merges [the appearance settings](../files/appearance.json) into Files Dev and uses the copy of Google Sans Flex bundled with Aether. It routes the Aether Shell shortcut through `files-dev:`. AetherWM has a separate shortcut and can intercept Win+E when it runs. The script updates `$fileManager` when the AetherWM config uses the standard `$mainMod, E, exec, $fileManager` binding. For a custom binding, set its command to `explorer.exe files-dev:`.
 
 Before replacing an existing file, the script puts a copy under `%LOCALAPPDATA%\windots\backups`. Close Files Dev and restore those copies to undo the setup. Reload AetherWM after restoring its configuration.
+
+## Edit the Caelestia theme
+
+Edit [caelestia-style.json](../files/caelestia-style.json), rerun the setup, and reopen Files Dev. The file is the source of truth for Files. You can copy values from your Aether setup into it whenever you want to match a change.
+
+| Field | Controls |
+| --- | --- |
+| `cornerRadius`, `panelRadius` | Controls, tab chrome, menus, and the floating sidebar, in device-independent pixels |
+| `padding` | Icon spacing in tabs and inset around context-menu content |
+| `accent`, `onAccent`, `selected`, `hover`, `pressed` | Accent, selected and hovered surfaces, and pressed states |
+| `panel`, `outline` | Context-menu background and border |
+| `motionMilliseconds`, `overshoot` | Duration and bounce for context menus and tab switches. Set duration to `0` for no theme motion. |
+| `iconPack` | `MaterialRounded` for the navigation section icons or `Windows` for the Files defaults |
+
+The Material Rounded option uses Aether's bundled Material Symbols Rounded font when available. To use a copy at another location, pass its font file with `-MaterialRoundedFont`. Folder and file-type icons come from Windows. Remove `caelestia-style.json` from the Files Dev `LocalState\settings` folder and reopen the app to disable the theme extensions.
