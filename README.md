@@ -8,6 +8,7 @@ Windows 11 setup notes for a keyboard-first desktop, with reversible shell trial
 - [Win11Debloat receipt](debloat/README.md)
 - [Daily setup and rollback](docs/daily-tools.md)
 - [Files Dev with Aether](docs/files-dev.md)
+- [Start Aether and AetherWM at Windows sign-in](aether/README.md#start-aether-and-aetherwm-at-windows-sign-in)
 - [Aether user mods: Y70 clock and widgets, shortcut guide, and edge-input notes](aether/README.md)
 - [Corner Lamp and Desktop Ambilight setup](corner-lamp/README.md)
 - [Shell trial results](docs/trial-results.md)
