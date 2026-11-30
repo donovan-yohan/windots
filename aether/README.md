@@ -3,6 +3,19 @@
 - [HYTE Y70 clock and demo widgets](#hyte-y70-clock-and-demo-widgets)
 - [Windows shortcut guide](shortcut-guide-families/README.md)
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
+- [Show desktop](#show-desktop)
+
+## Show desktop
+
+`Win+D` reveals the Aether desktop across all monitors. Press it again without leaving the empty view to restore each monitor's original workspace. Switching workspaces, activating another app, or opening a window on any monitor drops that return. The next press starts a fresh reveal from the workspaces now on screen. Monitors that are already empty stay put.
+
+This binding requires the all-monitor AetherWM implementation of `toggledesktop`. The earlier dispatcher with the same name only reveals the focused monitor. For the Windows AetherWM `hyprland.conf` setup, copy `windots-desktop-reveal.conf` beside the active `hyprland.conf` (normally `%USERPROFILE%\.config\hypr\`) and add this line at top level:
+
+```ini
+source = windots-desktop-reveal.conf
+```
+
+Remove any other `SUPER, D` binding before loading it. Run `hyprctl reload` and check `hyprctl -j binds` for one `D` binding with dispatcher `toggledesktop`. To undo, remove the `source` line and reload. Keep this fragment out of Linux Hyprland and do not load it from an older AetherWM build.
 
 ## HYTE Y70 clock and demo widgets
 
