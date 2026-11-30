@@ -1,9 +1,25 @@
 # Aether user mods
 
+- [Start Aether and AetherWM at Windows sign-in](#start-aether-and-aetherwm-at-windows-sign-in)
 - [HYTE Y70 clock and demo widgets](#hyte-y70-clock-and-demo-widgets)
 - [Windows shortcut guide](shortcut-guide-families/README.md)
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
 - [Show desktop](#show-desktop)
+
+## Start Aether and AetherWM at Windows sign-in
+
+Install Aether Shell and AetherWM first, then select the AetherWM `bin` directory in Aether's Hyprland settings. Keep **Run as administrator** off. The packaged `Caelestia.exe` starts the shell; the shell reads its saved settings and starts AetherWM with the configured WM mode and bindings. Do not also register a separate AetherWM startup entry.
+
+From the Windots root, in PowerShell under the Windows account that uses Aether:
+
+```powershell
+.\aether\Set-SignInStartup.ps1 -Mode Check
+.\aether\Set-SignInStartup.ps1 -Mode Enable
+```
+
+The script restores the same `HKCU` `Caelestia` Run entry used by Aether Setup. It defaults to the per-user install and accepts `-AetherExe` for another package location. It does not download programs or overwrite the shell, WM, or their settings. If Windows has disabled the entry, re-enable it in **Settings → Apps → Startup**. Use `-Mode Disable` to remove a matching entry; neither enable nor disable stops running processes.
+
+Verify at the next Windows **sign-in**, not just after manually opening Aether: both `qsw.exe` and `aetherwm.exe` should be running in your desktop session. If the entry is enabled but the shell does not stay up, check `%LOCALAPPDATA%\AetherShell\launcher.log`. If the shell starts but the WM does not, recheck the saved AetherWM path and the shell log. This setup does not install experimental hotkey helpers, change Explorer, or register a system boot service.
 
 ## Show desktop
 
