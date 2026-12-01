@@ -1,0 +1,48 @@
+--- a/Background.qml
++++ b/Background.qml
+@@ -55,7 +55,16 @@
+                 anchors.fill: parent
+                 active: Config.background.wallpaperEnabled
+ 
+-                sourceComponent: Wallpaper {}
++                sourceComponent: Wallpaper {
++                    Loader {
++                        anchors.fill: parent
++                        asynchronous: true
++                        active: win.modelData.model === "LC34G55T"
++                            && Screens.screens.filter(s => s.model === "LC34G55T").length === 1
++                            && width > 0 && height > width
++                        source: "samsung_spiral_stair/ReadingRoom.qml"
++                    }
++                }
+             }
+ 
+             Visualiser {
+@@ -63,13 +72,26 @@
+                 screen: win.modelData
+                 wallpaper: wallpaper
+             }
++
++            Loader {
++                id: teahouse
++                anchors.fill: parent
++                asynchronous: true
++                active: win.modelData.model === "Artist 24 Pro"
++                    && Screens.screens.filter(s => s.model === "Artist 24 Pro").length === 1
++                    && win.contentItem.Config.background.wallpaperEnabled
++
++                Component.onCompleted: setSource("teahouse_bamboo_readout/DesktopTeahouse.qml", {
++                    attachedScreen: win.modelData.model
++                })
++            }
+         }
+ 
+         Loader {
+             id: clockLoader
+ 
+             asynchronous: true
+-            active: Config.background.desktopClock.enabled
++            active: Config.background.desktopClock.enabled && !teahouse.item?.ready
+ 
+             anchors.margins: Tokens.padding.extraLargeIncreased
+             anchors.leftMargin: Tokens.padding.extraLargeIncreased + Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness)

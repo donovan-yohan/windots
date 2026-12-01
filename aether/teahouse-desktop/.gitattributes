@@ -1,0 +1,4 @@
+# The restore manifest covers the archived bytes, including QML and shader sources.
+* -text
+background.patch whitespace=-blank-at-eol
+modules/background/teahouse_bamboo_readout/Doto-OFL.txt whitespace=-blank-at-eol
