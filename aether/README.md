@@ -1,6 +1,7 @@
 # Aether user mods
 
 - [Start Aether and AetherWM at Windows sign-in](#start-aether-and-aetherwm-at-windows-sign-in)
+- [Forest Mist dark palette](#forest-mist-dark-palette)
 - [HYTE Y70 clock and demo widgets](#hyte-y70-clock-and-demo-widgets)
 - [Windows shortcut guide](shortcut-guide-families/README.md)
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
@@ -20,6 +21,21 @@ From the Windots root, in PowerShell under the Windows account that uses Aether:
 The script restores the same `HKCU` `Caelestia` Run entry used by Aether Setup. It defaults to the per-user install and accepts `-AetherExe` for another package location. It does not download programs or overwrite the shell, WM, or their settings. If Windows has disabled the entry, re-enable it in **Settings → Apps → Startup**. Use `-Mode Disable` to remove a matching entry; neither enable nor disable stops running processes.
 
 Verify at the next Windows **sign-in**, not just after manually opening Aether: both `qsw.exe` and `aetherwm.exe` should be running in your desktop session. If the entry is enabled but the shell does not stay up, check `%LOCALAPPDATA%\AetherShell\launcher.log`. If the shell starts but the WM does not, recheck the saved AetherWM path and the shell log. This setup does not install experimental hotkey helpers, change Explorer, or register a system boot service.
+
+## Forest Mist dark palette
+
+Forest Mist uses dark canopy greens for surfaces, muted jade for active controls, olive for secondary accents, and warm mist gold for tertiary accents. It uses Aether's native `scheme.json` reader, not a QML override. The palette does not include or change any wallpaper. It does not change Windows system colors or other apps' themes.
+
+From the Windots root in PowerShell, under the Windows account that runs Aether:
+
+```powershell
+.\aether\themes\Apply-ForestMist.ps1
+.\aether\themes\Apply-ForestMist.ps1 -Mode Apply
+```
+
+The first command checks the installed palette without writing. The second makes Forest Mist the active dark palette and preserves a backup if a different scheme exists. Aether's watcher normally updates the running shell without restarting it. The state location is `$env:XDG_STATE_HOME\caelestia\scheme.json` when that variable is set, otherwise `%USERPROFILE%\.local\state\caelestia\scheme.json`. Set `-StateRoot` explicitly if the running shell uses a different state root. Other scheme selectors can overwrite this file.
+
+To undo, first confirm the active file still matches Forest Mist with the check command. Restore the backup path printed by the installer or, if no scheme existed before, remove only `scheme.json` and restart Aether to return to its built-in colors. Do not overwrite a theme selected after Forest Mist.
 
 ## Show desktop
 
