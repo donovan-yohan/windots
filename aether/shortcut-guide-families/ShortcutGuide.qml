@@ -31,7 +31,7 @@ Scope {
         aetherRows.reduce((keys, row) => keys.concat(row.claimKeys), []), tags.value)
     readonly property var aetherCards: Families.collapse(aetherRows)
     readonly property var windowsCards: Families.collapse(windowsRows)
-    readonly property var installed: aetherCards.concat(windowsCards)
+    readonly property var installed: Index.withWorkspaceHelp(aetherCards).concat(windowsCards)
 
     Component.onCompleted: refresh()
 

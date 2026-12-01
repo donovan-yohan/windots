@@ -12,6 +12,7 @@ StyledRect {
     required property var entry
     property bool exposed: true
     readonly property string chordText: entry.keyDisplay ?? Families.formatKeys(entry.keys)
+    readonly property bool hasChord: chordText.length > 0
     readonly property bool multiLine: chordText.indexOf("\n") >= 0
     readonly property string source: Index.rowSource(entry)
     readonly property string categoryText: entry.id ? (source === "windows" ? entry.group
@@ -24,7 +25,7 @@ StyledRect {
     readonly property real gap: Tokens.spacing.small
     readonly property real padX: Tokens.padding.medium
     readonly property real padY: Tokens.padding.extraSmall
-    readonly property bool stacked: multiLine || chord.implicitWidth + category.implicitWidth + 4 * padX + gap > contents.width
+    readonly property bool stacked: hasChord && (multiLine || chord.implicitWidth + category.implicitWidth + 4 * padX + gap > contents.width)
     GuideSource { id: palette; source: card.source }
 
     signal metricsChanged
@@ -52,7 +53,7 @@ StyledRect {
     radius: Tokens.rounding.extraLarge
     Accessible.ignored: !exposed
     Accessible.role: Accessible.StaticText
-    Accessible.name: entry.title + ", " + chordText + ". " + entry.detail + " " + categoryText
+    Accessible.name: entry.title + (hasChord ? ", " + chordText : "") + ". " + entry.detail + " " + categoryText
 
     Item {
         id: contents
@@ -88,9 +89,10 @@ StyledRect {
             StyledRect {
                 id: keycap
                 objectName: "shortcut-keycap"
+                visible: card.hasChord
                 y: card.stacked ? 0 : parent.height - height
                 width: Math.min(parent.width, chord.implicitWidth + 2 * card.padX)
-                height: chord.contentHeight + 2 * card.padY
+                height: card.hasChord ? chord.contentHeight + 2 * card.padY : 0
                 radius: Tokens.rounding.medium
                 color: Colours.tPalette.m3surfaceContainerHighest
                 StyledText {
