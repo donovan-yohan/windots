@@ -41,4 +41,13 @@ Use [Set-OptionalStartup.ps1](../debloat/Set-OptionalStartup.ps1) to remove only
 .\debloat\Set-OptionalStartup.ps1 -Mode Restore
 ```
 
+Use [Set-MegaSyncStartup.ps1](../debloat/Set-MegaSyncStartup.ps1) to remove the current user's `MEGAsync.lnk` from Startup without exiting MEGAsync or disabling its updater. Once MEGAsync is closed or Windows restarts, sync will resume when you open it yourself. If MEGA recreates the shortcut, turn off its own start-with-Windows setting or reapply the script if the shortcut still matches.
+
+```powershell
+.\debloat\Set-MegaSyncStartup.ps1 -Mode Check
+.\debloat\Set-MegaSyncStartup.ps1 -Mode Disable
+# To undo:
+.\debloat\Set-MegaSyncStartup.ps1 -Mode Restore
+```
+
 Keep the original local backup in `%LOCALAPPDATA%\Windots`. The Windows wallpaper and lock screen aren't modified by any of these scripts.
