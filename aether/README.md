@@ -23,6 +23,8 @@ The script restores the same `HKCU` `Caelestia` Run entry used by Aether Setup. 
 
 Verify at the next Windows **sign-in**, not just after manually opening Aether: both `qsw.exe` and `aetherwm.exe` should be running in your desktop session. If the entry is enabled but the shell does not stay up, check `%LOCALAPPDATA%\AetherShell\launcher.log`. If the shell starts but the WM does not, recheck the saved AetherWM path and the shell log. This setup does not install experimental hotkey helpers, change Explorer, or register a system boot service.
 
+For an earlier launch, [move this entry to the optional Windots sign-in task](../startup/README.md). Use one launch route, not both.
+
 ## Forest Mist dark palette
 
 Forest Mist uses dark canopy greens for surfaces, muted jade for active controls, olive for secondary accents, and warm mist gold for tertiary accents. It uses Aether's native `scheme.json` reader, not a QML override. The palette does not include or change any wallpaper. It does not change Windows system colors or other apps' themes.

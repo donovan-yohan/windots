@@ -6,6 +6,8 @@ This configuration records intent and the selected app IDs. Installation and dep
 
 The earlier per-user cleanup reduced Windows suggestions and lock-screen tips. Windows sign-in approval was disabled for Notion and Edge background prelaunch. Those two startup decisions are separate from the Win11Debloat configuration and can be applied or reverted in Settings → Apps → Startup.
 
+The [optional startup profile](../startup/README.md#optional-sign-in-apps) removes only the Steam and Figma Agent sign-in entries and keeps Discord. It backs up the original entries locally and does not uninstall either app.
+
 After the interactive pass, Windows Location Services were restored by removing the Win11Debloat `DisableLocation` policy value under `HKLM\SOFTWARE\Policies\Microsoft\Windows\LocationAndSensors`. Its backup recorded that value as absent before debloat. The device consent was already set to Allow and the location service was running. Skip the location-disable switch when replaying this setup.
 
 Keep the tool's backups and transcripts under the local application data directory. Review the privacy, browser, and AI policies before repeating those choices. App packages can require reinstalling after a removal even when registry settings are restored.

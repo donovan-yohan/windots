@@ -24,6 +24,8 @@ From the intended signed-in Windows user, use PowerShell 7.5 or later without el
 
 This creates a normal per-user `Corner Lamp.lnk` with no arguments, or checks the existing link's target, working directory and arguments without overwriting it. Check **Startup Apps** for its enabled state; the script does not change it or prove a fresh sign-in. Remove that one link from `shell:startup` to undo. If the app moves, remove the old link before recreating it. Do not add another sign-in trigger. Configure Desktop Ambient's sign-in option in the app; leave any existing elevated RAM integration separate. This recipe does not create or replace Run keys or scheduled tasks.
 
+For an earlier sign-in launch, [migrate the existing shortcut to the optional Windots task](../startup/README.md). Do not keep both routes active.
+
 Keep the live layout, backups, saved display identifiers, preferences, and release/install receipts outside Git.
 
 To check the defaults script without a live layout, run `python corner-lamp/test_apply_defaults.py` from the repository root with Python 3.9+ and PowerShell 7.5+ (`pwsh`) on `PATH`. Quit both apps first; the fixture exercises the same process guard as a regular run. It does not create Startup shortcuts.
