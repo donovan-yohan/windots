@@ -6,6 +6,7 @@
 - [Windows shortcut guide](shortcut-guide-families/README.md)
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
 - [Show desktop](#show-desktop)
+- [Pointer focus](#pointer-focus)
 
 ## Start Aether and AetherWM at Windows sign-in
 
@@ -48,6 +49,32 @@ source = windots-desktop-reveal.conf
 ```
 
 Remove any other `SUPER, D` binding before loading it. Run `hyprctl reload` and check `hyprctl -j binds` for one `D` binding with dispatcher `toggledesktop`. To undo, remove the `source` line and reload. Keep this fragment out of Linux Hyprland and do not load it from an older AetherWM build.
+
+## Pointer focus
+
+The [pointer focus fragment](windots-pointer-focus.conf) enables Windows hover activation and
+disables AetherWM's cursor warping when focus changes. Hover activation is a Windows setting,
+not a filter limited to Aether-managed windows. The two controls are independent.
+
+For the Windows AetherWM Hyprland configuration, copy `windots-pointer-focus.conf` beside the
+active `hyprland.conf`. Add these lines at top level, replacing the sample path with the full
+path to the `aetherwmc.exe` beside your installed `aetherwm.exe`. Leave the assignment unquoted;
+the fragment quotes the executable when it runs.
+
+```ini
+$windotsPointerFocusCli = C:\Tools\AetherWM\bin\aetherwmc.exe
+source = windots-pointer-focus.conf
+```
+
+The `exec-once` actions run at WM startup, not on `hyprctl reload`. To apply right away, run
+`aetherwmc.exe mouse-follows-focus disable` and
+`aetherwmc.exe focus-follows-mouse enable --implementation windows` using the installed CLI.
+In `aetherwmc.exe state`, check that `focus_follows_mouse` is `"Windows"` and
+`mouse_follows_focus` is `false`.
+
+To return to click-to-focus with cursor warping, remove both lines from the parent config
+and run `aetherwmc.exe focus-follows-mouse disable --implementation windows` and
+`aetherwmc.exe mouse-follows-focus enable`. Do not use the fragment with Linux Hyprland.
 
 ## HYTE Y70 clock and demo widgets
 
