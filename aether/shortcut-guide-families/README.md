@@ -6,6 +6,8 @@ The guide distinguishes AetherWM, Caelestia shell actions, Aether utilities and 
 
 An action family groups parameter variants such as switching workspaces, without merging different operations such as switching and moving a window. Ranges describe only complete sets of matching numeric chords. Every variant remains searchable by action, chord and optional local tags. Tags, if used, stay in `shortcut-guide/tags.json` under the installed mods directory; don't copy another user's file.
 
+Search `add workspace` for the manual AetherWM terminal command; it is not a hotkey or a Windows virtual desktop. The configured workspace overview shortcut also explains how to move a tiled window from the overview on builds that support drag.
+
 ## Install and open
 
 1. In the signed-in Aether user's `%USERPROFILE%\.config\caelestia\user\mods`, create the `shortcut-guide-families` subdirectory. If replacing an existing install, close the guide, stop Aether, and save the previous guide and its dependency files outside the mods directory first. Do not overwrite unrelated mods or settings.

@@ -18,6 +18,17 @@ function scoped(rows, source) {
     return sequence(rows).filter(function(row) { return source === 'all' || rowSource(row) === source; });
 }
 
+// Static help is presentation only, never part of the reported/claimed binding inventory.
+function withWorkspaceHelp(cards) {
+    return sequence(cards).concat({
+        id: 'wm:help:new-workspace', source: 'wm', group: 'Workspaces',
+        title: 'Create an AetherWM workspace',
+        detail: 'Terminal command: aetherwmc.exe new-workspace\nAdds a workspace on the focused monitor and switches to it.',
+        keys: [], tags: ['new workspace', 'add workspace', 'create workspace', 'add aether workspace',
+            'aether workspace', 'aetherwmc.exe new-workspace']
+    });
+}
+
 function actionSource(bind, spec, isHypr) {
     if (text(bind.name).indexOf('caelestia:') === 0 || spec.id === 'ipc:drawers.toggle:launcher') return 'caelestia';
     if (spec.id.indexOf('dispatch:aether ') === 0) return 'aether';
@@ -83,7 +94,9 @@ var dispatchInfo = {
     'fullscreen 1': meta('Windows', 'Toggle monocle / fullscreen mode 1', 'Toggle single-window monocle mode in AetherWM.', ['fullscreen', 'monocle', 'hide other windows']),
     'fullscreen 0': meta('Windows', 'Toggle maximize / fullscreen mode 0', 'Toggle maximization of the focused window in AetherWM.', ['maximize window', 'restore window size']),
     'forcerendererreload': meta('Layout', 'Retile windows', 'Reapply the current window arrangement.', ['refresh layout', 'refresh tiling', 'renderer reload']),
-    'overview': meta('Workspaces', 'Open workspace overview', 'Toggle the workspace overview.', ['workspace overview', 'see all workspaces']),
+    'overview': meta('Workspaces', 'Open workspace overview',
+        'Toggle the workspace overview. In AetherWM builds with overview drag, drag a tiled window preview onto an inactive workspace card to send it there without switching workspaces. Only ordinary unlocked, single-window tiles can be moved this way.',
+        ['workspace overview', 'see all workspaces', 'overview drag', 'drag window to another workspace', 'drag tiled window', 'inactive workspace card']),
     'togglespecialworkspace magic': meta('Workspaces', 'Toggle magic scratchpad', 'Show or hide the special workspace named magic.', ['scratchpad', 'special workspace', 'toggle scratchpad']),
     'aether wallpaper next': meta('Wallpaper', 'Next wallpaper', 'Switch to the next wallpaper.', ['change wallpaper', 'next background']),
     'aether wallpaper random': meta('Wallpaper', 'Random wallpaper', 'Switch to a randomly selected wallpaper.', ['shuffle wallpaper', 'random background'])
@@ -295,4 +308,4 @@ function search(rows, query) {
     }).map(function(item) { return item.row; });
 }
 
-if (typeof module !== 'undefined') module.exports = {build, search, scoped, rowSource, sourceLabel, wmVariants, fromWm};
+if (typeof module !== 'undefined') module.exports = {build, search, scoped, rowSource, sourceLabel, wmVariants, fromWm, withWorkspaceHelp};
