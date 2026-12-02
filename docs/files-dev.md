@@ -18,7 +18,9 @@ Before replacing an existing file, the script puts a copy under `%LOCALAPPDATA%\
 
 ## Edit the Caelestia theme
 
-Edit [caelestia-style.json](../files/caelestia-style.json), rerun the setup, and reopen Files Dev. The file is the source of truth for Files. You can copy values from your Aether setup into it whenever you want to match a change.
+For an already configured installation, exit Files Dev fully, run `.\Set-AppPalette.ps1 -App Files` in PowerShell 7.5 or newer, and reopen with Win+E. Add `-WhatIf` for a preview, even while Files is running. This colors the file area, sidebar, toolbar, menus and interaction states without reinstalling fonts, changing shortcuts or replacing your tab layout. It backs up each changed settings file beside the original. Restore those backups with Files closed to undo, or merge only the color keys back if you have made later edits.
+
+The two presets, [appearance.json](../files/appearance.json) and [caelestia-style.json](../files/caelestia-style.json), use colors from [Aether Forest Mist](../aether/themes/forest-mist-dark.json). This is a saved theme, not a running watcher. When revising the palette, run `python -m unittest test_app_palette` from the repository root to check both native presets against the shell roles.
 
 | Field | Controls |
 | --- | --- |
