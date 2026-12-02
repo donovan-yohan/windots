@@ -1,6 +1,6 @@
 # Set up Files Dev with Aether
 
-Use the [Files fork](https://github.com/donovan-yohan/Files/tree/perf/daily-browsing) with the `FilesDev` package and `files-dev.exe` alias. This preset targets local build `4.3.4.9`.
+Use the [Files fork's main branch](https://github.com/donovan-yohan/Files/tree/main) with the `FilesDev` package and `files-dev.exe` alias. The browsing fixes, native launcher packaging and opt-in Caelestia theme are included in the [source used for FilesDev 4.3.4.11](https://github.com/donovan-yohan/Files/commit/a607eec9142ea79a6508762a3b12d5adbdf801bc). The setup script configures an existing installation; it does not install that package.
 
 1. Close Files Dev.
 2. From the windots checkout, run this command in PowerShell 7.
