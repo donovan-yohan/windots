@@ -7,6 +7,7 @@
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
 - [Show desktop](#show-desktop)
 - [Pointer focus](#pointer-focus)
+- [Workspace layouts by display](#workspace-layouts-by-display)
 
 ## Start Aether and AetherWM at Windows sign-in
 
@@ -51,6 +52,22 @@ source = windots-desktop-reveal.conf
 ```
 
 Remove any other `SUPER, D` binding before loading it. Run `hyprctl reload` and check `hyprctl -j binds` for one `D` binding with dispatcher `toggledesktop`. To undo, remove the `source` line and reload. Keep this fragment out of Linux Hyprland and do not load it from an older AetherWM build.
+
+## Workspace layouts by display
+
+With an AetherWM build supporting `aether.display_layout`, use `aetherwmc monitor-information` to identify each panel. To reproduce the desktop layout, use `scrolling` for the main and pen displays, `rows` for the ultrawide, and leave the case display unlisted so it inherits its usual layout. Store the real identifiers **locally**, not in this repository. For example, put this in `aetherwm-display-layout.local.conf` beside `hyprland.conf`, replacing the example identifiers before use:
+
+```ini
+aether {
+    display_layout {
+        serial:EXAMPLE-MAIN = scrolling
+        serial:EXAMPLE-PEN = scrolling
+        serial:EXAMPLE-ULTRAWIDE = rows
+    }
+}
+```
+
+Add `source = aetherwm-display-layout.local.conf` once to `hyprland.conf`. If a serial is absent or shared, use `device:` followed by the full device instance ID instead. Reload with `aetherwm reload`, check the server reply, and verify the layouts on the intended displays. To undo, remove the include and reload. This sets inherited layout, not which apps open on each monitor.
 
 ## Pointer focus
 
