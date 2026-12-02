@@ -11,9 +11,11 @@ This setup was exercised with PowerShell 7.7.0, PSReadLine 2.4.5, Windows Termin
 
 ## Terminal
 
-1. Copy [Walnut-Night.json](../terminal/Walnut-Night.json) into `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\RainlightDesk\Walnut-Night.json`. Restart Windows Terminal.
-2. Choose the PowerShell 7 `pwsh.exe` profile as the default. Select **Rainlight Walnut Night**, use Cascadia Mono, and leave acrylic off. The scheme can also be selected in the WSL Terminal profile.
-3. Back up the PowerShell 7 profile and append the [optional PSReadLine block](../terminal/PSReadLine-Walnut.ps1). Its predictions use local command history. Check **Ctrl+R** and **F2** in a fresh tab.
+From the Windots checkout in PowerShell 7.5 or newer, run `.\Set-AppPalette.ps1 -App Terminal -WhatIf` to preview, then omit `-WhatIf` to apply. Open a new tab and check the tab strip, cursor, selection and ANSI colors. The preset sets the default scheme and migrates explicit **Rainlight Walnut Night** profile colors; other profile overrides, fonts, key bindings, shell commands and the default profile are preserved. The [old Walnut scheme](../terminal/Walnut-Night.json) remains available.
+
+The script targets stable packaged Terminal and backs up the original settings beside `settings.json` before replacing it. For hand-edited JSONC it refuses to discard comments: instead merge the two named entries from [Forest-Mist.json](../terminal/Forest-Mist.json) into `schemes` and `themes`, set `profiles.defaults.colorScheme` and the top-level `theme` to `Aether Forest Mist`, and switch profiles that explicitly select Walnut. Do not replace your settings with the preset file. To undo, restore the printed backup if there have been no later edits, or undo just those appearance keys.
+
+The [optional historical PSReadLine block](../terminal/PSReadLine-Walnut.ps1) is separate. Applying the Terminal palette does not change your PowerShell profile, prediction colors or history behavior.
 
 The live check opened PowerShell 7 inside Terminal with history predictions enabled, Ctrl+R bound to reverse history search and F2 bound to change the prediction view. Replay and completion from the keyboard should be checked with a disposable command. Keep the previous Terminal settings and PowerShell profile for rollback.
 

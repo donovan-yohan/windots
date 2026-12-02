@@ -1,0 +1,43 @@
+{
+  "schemes": [
+    {
+      "name": "Aether Forest Mist",
+      "background": "#111914",
+      "foreground": "#E5EBDB",
+      "cursorColor": "#97CDB5",
+      "selectionBackground": "#284C3E",
+      "black": "#172018",
+      "red": "#D99387",
+      "green": "#A5C384",
+      "yellow": "#DCCC93",
+      "blue": "#91B8C4",
+      "purple": "#BEA9C7",
+      "cyan": "#8DC1AF",
+      "white": "#D9E2D2",
+      "brightBlack": "#83937D",
+      "brightRed": "#F5B6AC",
+      "brightGreen": "#C5DEA3",
+      "brightYellow": "#F6E6B1",
+      "brightBlue": "#B4D8E5",
+      "brightPurple": "#DFC5E4",
+      "brightCyan": "#B8E3D1",
+      "brightWhite": "#EEF2E7"
+    }
+  ],
+  "themes": [
+    {
+      "name": "Aether Forest Mist",
+      "window": {
+        "applicationTheme": "dark"
+      },
+      "tab": {
+        "background": "#27362B",
+        "unfocusedBackground": "#19251C"
+      },
+      "tabRow": {
+        "background": "#0C130E",
+        "unfocusedBackground": "#111914"
+      }
+    }
+  ]
+}
