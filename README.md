@@ -4,6 +4,7 @@ Windows 11 setup notes for a keyboard-first desktop, with reversible shell trial
 
 ## Contents
 
+- [Rebuild the Windows desktop](docs/rebuild.md)
 - [Shell trial plan](docs/trial-plan.md) and [idle collector](benchmark/Measure-Idle.ps1)
 - [Win11Debloat receipt](debloat/README.md)
 - [Daily setup and rollback](docs/daily-tools.md)
