@@ -2,6 +2,7 @@
 
 - [Start Aether and AetherWM at Windows sign-in](#start-aether-and-aetherwm-at-windows-sign-in)
 - [Forest Mist dark palette](#forest-mist-dark-palette)
+- [Teahouse and Spiral Stair desktop art](teahouse-desktop/README.md)
 - [HYTE Y70 clock and demo widgets](#hyte-y70-clock-and-demo-widgets)
 - [Windows shortcut guide](shortcut-guide-families/README.md)
 - [Y70 edge-gesture settings and rollback](edge-input/README.md)
