@@ -1,0 +1,11 @@
+--- a/Background.qml
++++ b/Background.qml
+@@ -81,7 +81,7 @@
+                     && Screens.screens.filter(s => s.model === "Artist 24 Pro").length === 1
+                     && win.contentItem.Config.background.wallpaperEnabled
+ 
+-                Component.onCompleted: setSource("teahouse_bamboo_readout/DesktopTeahouse.qml", {
++                Component.onCompleted: setSource("teahouse_solar_room_3/DesktopTeahouse.qml", {
+                     attachedScreen: win.modelData.model
+                 })
+             }
