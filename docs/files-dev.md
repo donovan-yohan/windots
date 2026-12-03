@@ -22,7 +22,7 @@ The source and packages are separate. No fork release asset is assumed here. The
 
 ### Build an unsigned x64 MSIX
 
-1. Clone `https://github.com/donovan-yohan/Files.git`, then in that checkout run `git switch --detach a607eec9142ea79a6508762a3b12d5adbdf801bc`. Check the clean source and `dotnet --version`. For a later revision, use that revision's SDK and build inputs rather than carrying these pins forward.
+1. Clone `https://github.com/donovan-yohan/Files.git` into a local folder where you can create a sibling directory (for example, a new workspace in your user profile). If the checkout's parent is read-only, make a fresh clone in a writable workspace rather than running the build as administrator. In that checkout, run `git switch --detach a607eec9142ea79a6508762a3b12d5adbdf801bc`. Check the clean source and `dotnet --version`. For a later revision, use that revision's SDK and build inputs rather than carrying these pins forward.
 2. For an **in-place** upgrade, read the intended user's existing `Get-AppxPackage -Name FilesDev` registration first. Keep the package name, family, publisher, architecture and `files-dev` protocol. In the isolated checkout only, set `Identity.Publisher` and `Identity.Version` in `src/Files.App/Package.appxmanifest` to the installed publisher and an explicitly assigned higher version, with the original bytes saved outside the build directory. The source manifest's stock publisher and version are not automatically suitable for an existing private installation. No private publisher, certificate, or version assignment is shipped here. For an unsigned build unrelated to an existing installation, leave the source identity unchanged.
 3. From the **Files** root, create a fresh output directory beside the checkout. Use an ordinary local checkout path, not one through a junction or symlink. The parent directory path must not contain a comma, semicolon, or percent sign because it becomes a build property value. Build the native Launcher first and restore the otherwise out-of-graph Server before packaging. Abort on any nonzero exit:
 
@@ -43,7 +43,8 @@ The source and packages are separate. No fork release asset is assumed here. The
    }
    $out = [IO.Path]::Combine($parent, ('FilesDev-package-' + [guid]::NewGuid().ToString('N')))
    if (Test-Path -LiteralPath $out) { throw 'Output already exists. Run the block again.' }
-   [IO.Directory]::CreateDirectory($out) | Out-Null
+   try { [IO.Directory]::CreateDirectory($out) | Out-Null }
+   catch { throw "Cannot create the package output at '$out': $($_.Exception.Message)" }
    Write-Host "MSIX output: $out"
    $common = @('-p:Platform=x64', '-p:Configuration=Release', '-m:1', '-nr:false')
    $env:SENTRY_AUTH_TOKEN = ''
