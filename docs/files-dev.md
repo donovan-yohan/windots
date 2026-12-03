@@ -24,19 +24,24 @@ The source and packages are separate. No fork release asset is assumed here. The
 
 1. Clone `https://github.com/donovan-yohan/Files.git`, then in that checkout run `git switch --detach a607eec9142ea79a6508762a3b12d5adbdf801bc`. Check the clean source and `dotnet --version`. For a later revision, use that revision's SDK and build inputs rather than carrying these pins forward.
 2. For an **in-place** upgrade, read the intended user's existing `Get-AppxPackage -Name FilesDev` registration first. Keep the package name, family, publisher, architecture and `files-dev` protocol. In the isolated checkout only, set `Identity.Publisher` and `Identity.Version` in `src/Files.App/Package.appxmanifest` to the installed publisher and an explicitly assigned higher version, with the original bytes saved outside the build directory. The source manifest's stock publisher and version are not automatically suitable for an existing private installation. No private publisher, certificate, or version assignment is shipped here. For an unsigned build unrelated to an existing installation, leave the source identity unchanged.
-3. From the **Files** root, choose a fresh output directory outside the checkout. Build the native Launcher first and restore the otherwise out-of-graph Server before packaging. Abort on any nonzero exit:
+3. From the **Files** root, create a fresh output directory beside the checkout. Use an ordinary local checkout path, not one through a junction or symlink. Build the native Launcher first and restore the otherwise out-of-graph Server before packaging. Abort on any nonzero exit:
 
    ```powershell
-   $out = Read-Host 'New absolute MSIX output directory outside the source checkout'
-   $src = [IO.Path]::TrimEndingDirectorySeparator((Get-Location).ProviderPath)
-   if (-not [IO.Path]::IsPathFullyQualified($out) -or (Test-Path -LiteralPath $out)) {
-       throw 'Choose a new absolute output directory outside the checkout.'
+   $location = Get-Location
+   if ($location.Provider.Name -ne 'FileSystem') { throw 'Start in the Files checkout.' }
+   $src = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($location.ProviderPath))
+   $parent = [IO.Path]::GetDirectoryName($src)
+   if (-not $parent) { throw 'Use a checkout below the drive root.' }
+   for ($path = $src; $path; $path = [IO.Path]::GetDirectoryName($path)) {
+       $dir = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+       if (-not $dir.PSIsContainer -or ($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+           throw 'Use a checkout whose directory and ancestors are not junctions or symlinks.'
+       }
    }
-   $out = [IO.Path]::GetFullPath($out)
-   if ($out.StartsWith($src + '\', [StringComparison]::OrdinalIgnoreCase)) {
-       throw 'Do not write packages inside the source checkout.'
-   }
-   New-Item -ItemType Directory -Path $out -ErrorAction Stop | Out-Null
+   $out = [IO.Path]::Combine($parent, ('FilesDev-package-' + [guid]::NewGuid().ToString('N')))
+   if (Test-Path -LiteralPath $out) { throw 'Output already exists. Run the block again.' }
+   [IO.Directory]::CreateDirectory($out) | Out-Null
+   Write-Host "MSIX output: $out"
    $common = @('-p:Platform=x64', '-p:Configuration=Release', '-m:1', '-nr:false')
    $env:SENTRY_AUTH_TOKEN = ''
    $env:SENTRY_UPLOAD_SYMBOLS = 'false'
