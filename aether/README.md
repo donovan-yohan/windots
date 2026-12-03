@@ -9,6 +9,7 @@
 - [Show desktop](#show-desktop)
 - [Pointer focus](#pointer-focus)
 - [Workspace layouts by display](#workspace-layouts-by-display)
+- [Windows screenshot and launcher routes](windows-workflows.md)
 
 ## Start Aether and AetherWM at Windows sign-in
 
