@@ -32,27 +32,31 @@ Set-Location windots
 
 ### Standalone AetherWM build (step 2)
 
-Use a fresh, full clone of [the Aether fork's `main`](https://github.com/donovan-yohan/Aether/tree/main), not Windots or an installed package. Run the whole block in PowerShell 7 (`pwsh`) from the Aether checkout root. Choose a new, writable output directory outside the checkout, not your live installation. Keep the output `bin` directory even if you delete the checkout.
+Use a fresh, full clone of [the Aether fork's `main`](https://github.com/donovan-yohan/Aether/tree/main), not Windots or an installed package. Run the whole block, including the outer braces, in PowerShell 7 (`pwsh`) from the Aether checkout root. Choose a new, writable output directory outside the checkout, not your live installation. Keep the output `bin` directory even if you delete the checkout.
 
 ```powershell
-git merge-base --is-ancestor 71064d0fd42d311f2ce0bbd74fe9bac02e4234f1 HEAD
-if ($LASTEXITCODE -ne 0) { throw 'Use a fresh Aether fork main checkout with the tab proxy fix.' }
-$out = Read-Host 'New absolute build output path (no spaces)'
-if ($out -notmatch '^[A-Za-z]:\\' -or $out -match '\s' -or (Test-Path -LiteralPath $out)) {
-    throw 'Choose a new absolute path on a local drive, with no spaces.'
-}
-Copy-Item .\installer\build-aether-tiling.ps1 .\aetherwm\ -ErrorAction Stop
-Copy-Item .\installer\gnu-as .\aetherwm\gnu-as -Recurse -ErrorAction Stop
-pwsh -NoProfile -File .\aetherwm\build-aether-tiling.ps1 -FromSource -BuildOnly -Out $out
-if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath "$out\bin\aetherwm.exe" -PathType Leaf) -or
-    !(Test-Path -LiteralPath "$out\bin\aetherwmc.exe" -PathType Leaf)) {
-    throw 'Build incomplete. Keep the current WM settings.'
+& {
+    $ErrorActionPreference = 'Stop'
+    git merge-base --is-ancestor 71064d0fd42d311f2ce0bbd74fe9bac02e4234f1 HEAD
+    if ($LASTEXITCODE -ne 0) { throw 'Use a fresh Aether fork main checkout with the tab proxy fix.' }
+    $out = Read-Host 'New absolute build output path (no spaces)'
+    if ($out -notmatch '^[A-Za-z]:\\' -or $out -match '\s' -or (Test-Path -LiteralPath $out)) {
+        throw 'Choose a new absolute path on a local drive, with no spaces.'
+    }
+    Copy-Item .\installer\build-aether-tiling.ps1 .\aetherwm\ -ErrorAction Stop
+    Copy-Item .\installer\gnu-as .\aetherwm\gnu-as -Recurse -ErrorAction Stop
+    pwsh -NoProfile -File .\aetherwm\build-aether-tiling.ps1 -FromSource -BuildOnly -Out $out
+    if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath "$out\bin\aetherwm.exe" -PathType Leaf) -or
+        !(Test-Path -LiteralPath "$out\bin\aetherwmc.exe" -PathType Leaf)) {
+        throw 'Build incomplete. Keep the current WM settings.'
+    }
+    "AetherWM folder: $out\bin"
 }
 ```
 
 The builder uses Rust's Windows GNU toolchain and may offer to install Rust. `-FromSource` skips packaged binaries. `-BuildOnly` does not enable the WM or create `hyprland.conf`.[2]
 
-Point the shell at `$out\bin`. If there is no folder picker, quit Aether and back up the active `windows.json` (normally `%USERPROFILE%\.config\caelestia\windows.json`). Set `komorebi` to the absolute folder with forward slashes, for example `C:/Tools/AetherWM/bin`, and `hyprlandWm` to `true`. Preserve the other settings. Start Aether again and check the running `aetherwm.exe` path before enabling sign-in.
+Only change the shell settings if the block prints **AetherWM folder**. Select that folder in Aether's Hyprland settings. If there is no folder picker, quit Aether and back up the active `windows.json` (normally `%USERPROFILE%\.config\caelestia\windows.json`). Set `komorebi` to the absolute folder with forward slashes, for example `C:/Tools/AetherWM/bin`, and `hyprlandWm` to `true`. Preserve the other settings. Start Aether again and check the running `aetherwm.exe` path before enabling sign-in.
 
 With just one browser window tiled, open and switch tabs. The window should keep its whole tile. A separate browser window should still tile normally. The fork excludes `Windows.Internal.Shell.TabProxyWindow` on first placement and when restoring a layout. No extra `exec-once` rule is needed.
 
